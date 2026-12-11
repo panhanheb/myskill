@@ -1,0 +1,121 @@
+/* Copied from the portfolio (calm-portfolio-ui skill, section 5).
+   The Battambang @font-face rules are omitted here because the font files
+   live in the portfolio repo; everything else is identical. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Arial scaled to Inter's metrics so text doesn't reflow when Inter loads. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 107.12%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%;
+}
+
+@layer base {
+  :root {
+    --bg-rgb: 255 255 255;
+    --surface-rgb: 248 250 252;
+    --border-rgb: 226 232 240;
+    --text-rgb: 15 23 42;
+    --muted-rgb: 71 85 105;
+    --accent-rgb: 79 70 229;        /* indigo-600 */
+    --accent-strong-rgb: 67 56 202; /* indigo-700 */
+    color-scheme: light;
+  }
+  .dark {
+    --bg-rgb: 9 9 11;
+    --surface-rgb: 20 20 23;
+    --border-rgb: 39 39 42;
+    --text-rgb: 244 244 245;
+    --muted-rgb: 161 161 170;
+    --accent-rgb: 129 140 248;        /* indigo-400 */
+    --accent-strong-rgb: 165 180 252; /* indigo-300 */
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    font-family: Inter, 'Battambang', 'Inter Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    min-height: 100vh;
+    background-color: rgb(var(--bg-rgb));
+    color: rgb(var(--text-rgb));
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, h3, h4 { letter-spacing: -0.02em; }
+  ::selection { background: rgb(var(--accent-rgb) / 0.25); }
+  :focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; border-radius: 6px; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .section       { @apply py-20 md:py-28; }
+  .section-alt   { @apply bg-surface border-y border-line; }
+  .eyebrow       { @apply inline-block text-xs font-semibold uppercase tracking-[0.14em] text-primary; }
+  .section-title { @apply mt-3 text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl; }
+  .section-lead  { @apply mt-4 max-w-2xl text-base leading-relaxed text-on-surface-variant md:text-lg; }
+  .card          { @apply rounded-2xl border border-line bg-background transition-colors duration-200; }
+  .card-hover    { @apply hover:border-primary/40; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium
+      transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary   { @apply btn bg-primary text-white hover:bg-primary-strong dark:text-zinc-950; }
+  .btn-secondary { @apply btn border border-line bg-background text-on-surface hover:border-on-surface-variant/40 hover:bg-surface; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 py-1 text-xs font-medium text-on-surface-variant;
+  }
+  .filter-btn        { @apply rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors; }
+  .filter-btn-idle   { @apply border-line text-on-surface-variant hover:border-on-surface-variant/40 hover:text-on-surface; }
+  .filter-btn-active { @apply border-on-surface bg-on-surface text-background; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-background px-3.5 py-2.5 text-sm text-on-surface
+      placeholder:text-on-surface-variant/60 transition-colors
+      focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-on-surface; }
+}
+
+/* ---- Motion (see plugins/motion.ts) ---- */
+.motion-reveal {
+  opacity: 0; transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+.motion-reveal.is-revealed { opacity: 1; transform: none; }
+
+.tilt-card { position: relative; transform-style: preserve-3d; }
+.tilt-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / 0.12), transparent 45%);
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.tilt-card:hover::after { opacity: 1; }
+.tilt-card:hover { box-shadow: 0 18px 40px -18px rgb(var(--accent-rgb) / 0.35); }
+
+/* Primary button shine. */
+.btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover::before { transform: translateX(120%); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--muted-rgb) / 0.3); border-radius: 10px; border: 2px solid rgb(var(--bg-rgb)); }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted-rgb) / 0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
