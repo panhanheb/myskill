@@ -12,6 +12,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxtjs/tailwindcss', '@nuxt/icon'],
   css: ['~/assets/css/main.css'],
+  // main.css already contains the @tailwind directives; don't inject the module's default file too.
+  tailwindcss: { cssPath: false },
 
   runtimeConfig: {
     skills: {

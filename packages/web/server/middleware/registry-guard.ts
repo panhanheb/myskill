@@ -1,4 +1,5 @@
-import { useStorage } from '#imports'
+import { createError, defineEventHandler, getHeader, getRequestHost, setHeader } from 'h3'
+import { useStorage } from 'nitropack/runtime'
 import { clientIp } from '../lib/runtime'
 import { hitRateLimit, ruleFor } from '../lib/ratelimit'
 
@@ -24,7 +25,7 @@ export default defineEventHandler(async (event) => {
   setHeader(event, 'x-ratelimit-remaining', String(result.remaining))
   setHeader(event, 'x-ratelimit-reset', String(Math.ceil(result.reset / 1000)))
   if (!result.allowed) {
-    setHeader(event, 'retry-after', String(Math.max(1, Math.ceil((result.reset - Date.now()) / 1000))))
+    setHeader(event, 'retry-after', Math.max(1, Math.ceil((result.reset - Date.now()) / 1000)))
     throw createError({ statusCode: 429, statusMessage: 'Too many requests. Slow down and try again shortly.' })
   }
 

@@ -5,7 +5,7 @@ import { CliError } from '../errors'
 import { agentNames, resolveTargets } from '../services/agents'
 import { reportInstall, syncInstall } from '../services/api'
 import { downloadSkill, hasScripts, inspectSkillDir, isUpToDate, writeSkill, type DownloadedSkill } from '../services/installer'
-import { findSkill, loadRegistry } from '../services/registry'
+import { findSkill, loadRegistry, requireSkillName } from '../services/registry'
 import { confirm, printJson, ui, withSpinner } from '../ui'
 import { allowOverwrite, chooseInstallAgents, chooseInstallScope, displayPath, localChanges, type ScopeFlags } from './shared'
 
@@ -40,9 +40,10 @@ type Status = 'installed' | 'updated' | 'up-to-date' | 'skipped' | 'would-instal
 export async function add(ctx: Context, names: string[], opts: AddOptions): Promise<number> {
   if (!names.length) throw new CliError('Name at least one skill to add.', 'Example: npx panha-skills add flutter-development')
   const unique = [...new Set(names)]
+  unique.forEach(requireSkillName) // reject bad names before any network request
 
   const index = await withSpinner(ctx, 'Loading registry', () => loadRegistry(ctx))
-  const skills = unique.map(name => findSkill(index, name)) // validates names first
+  const skills = unique.map(name => findSkill(index, name))
 
   const agents = await chooseInstallAgents(ctx, opts.agent)
   const scope = await chooseInstallScope(ctx, opts)

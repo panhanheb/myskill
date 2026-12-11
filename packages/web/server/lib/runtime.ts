@@ -6,7 +6,7 @@
 import type { Database } from 'db0'
 import type { H3Event } from 'h3'
 import { getHeader, getRequestIP, setHeader } from 'h3'
-import { useDatabase, useRuntimeConfig, useStorage } from '#imports'
+import { useDatabase, useRuntimeConfig, useStorage } from 'nitropack/runtime'
 import { toSummary, type SkillSummary } from '../../shared/core/index'
 import { createGitHubClient, type GitHubClient, type KeyValueCache } from './github'
 import { migrate } from './schema'
@@ -58,15 +58,17 @@ let dbReady: Promise<Database> | null = null
 
 /** The registry database, migrated on first use in each server instance. */
 export function getDb(): Promise<Database> {
-  dbReady ??= (async () => {
+  if (dbReady) return dbReady
+  const ready = (async () => {
     const db = useDatabase('skills')
     await migrate(db)
     return db
   })().catch((error) => {
-    dbReady = null
+    dbReady = null // retry on the next request
     throw error
   })
-  return dbReady
+  dbReady = ready
+  return ready
 }
 
 /** For read paths that should keep working (without stats) if the database is down. */

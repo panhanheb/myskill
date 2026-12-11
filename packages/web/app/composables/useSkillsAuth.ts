@@ -8,7 +8,7 @@ export function useSkillsAuth() {
    * `dev` uses the development-only login (404 in production builds).
    */
   function signIn(redirect = route.fullPath, provider: 'github' | 'dev' = 'github') {
-    const target = redirect.startsWith('/skills/sign-in') ? '/dashboard' : redirect
+    const target = redirect.startsWith('/dashboard/sign-in') ? '/dashboard' : redirect
     return navigateTo(`/api/registry/auth/${provider}?redirect=${encodeURIComponent(target)}`, { external: true })
   }
 

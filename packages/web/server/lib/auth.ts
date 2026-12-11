@@ -1,6 +1,5 @@
 import type { H3Event } from 'h3'
 import { createError, getHeader } from 'h3'
-import { getUserSession } from '#imports'
 import { getDb, skillsConfig } from './runtime'
 import { userForToken } from './store'
 

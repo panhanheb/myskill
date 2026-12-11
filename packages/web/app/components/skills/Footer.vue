@@ -22,7 +22,7 @@
         <h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface-variant">{{ col.title }}</h2>
         <ul class="mt-4 space-y-2.5">
           <li v-for="link in col.links" :key="link.label">
-            <NuxtLink :to="link.to" :target="link.external ? '_blank' : undefined" class="text-sm text-on-surface-variant transition-colors hover:text-on-surface">
+            <NuxtLink :to="link.to" class="text-sm text-on-surface-variant transition-colors hover:text-on-surface">
               {{ link.label }}
             </NuxtLink>
           </li>

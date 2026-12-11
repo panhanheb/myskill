@@ -85,7 +85,7 @@ export function renderMarkdown(source: string, opts: RenderOptions): { html: str
     }
     for (const child of token.children ?? []) {
       if (child.type === 'link_open') {
-        const href = child.attrGet('href') ?? ''
+        const href = String(child.attrGet('href') ?? '')
         if (href.startsWith('#')) continue
         if (isExternal(href)) {
           child.attrSet('target', '_blank')
@@ -100,7 +100,7 @@ export function renderMarkdown(source: string, opts: RenderOptions): { html: str
           child.attrSet('rel', 'noopener noreferrer')
         }
       } else if (child.type === 'image') {
-        const src = child.attrGet('src') ?? ''
+        const src = String(child.attrGet('src') ?? '')
         if (!isExternal(src)) {
           const resolved = resolveRepoPath(opts.baseDir, src)
           child.attrSet('src', resolved === null ? '' : `https://raw.githubusercontent.com/${opts.repo}/${encodeURIComponent(opts.ref)}/${resolved}`)

@@ -1,4 +1,4 @@
-import { completeLogin, rememberRedirect } from '../../../lib/login'
+import { completeLogin } from '../../../lib/login'
 import { skillsConfig } from '../../../lib/runtime'
 
 /**
@@ -9,6 +9,5 @@ import { skillsConfig } from '../../../lib/runtime'
 export default defineEventHandler((event) => {
   const login = skillsConfig().devLogin
   if (!import.meta.dev || !login) throw createError({ statusCode: 404, statusMessage: 'Not found' })
-  rememberRedirect(event, getQuery(event).redirect)
-  return completeLogin(event, { id: -1, login, name: `${login} (dev)`, avatar_url: null })
+  return completeLogin(event, { id: -1, login, name: `${login} (dev)`, avatar_url: null }, getQuery(event).redirect)
 })

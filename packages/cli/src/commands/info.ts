@@ -2,7 +2,7 @@ import type { Context } from '../context'
 import { AGENTS, installCommands } from '../core'
 import { resolveTargets } from '../services/agents'
 import { hasScripts, listInstalled } from '../services/installer'
-import { findSkill, loadRegistry } from '../services/registry'
+import { findSkill, loadRegistry, requireSkillName } from '../services/registry'
 import { printJson, ui, withSpinner } from '../ui'
 import { displayPath } from './shared'
 
@@ -18,6 +18,7 @@ export async function info(ctx: Context, name: string | undefined): Promise<numb
     ui.error('Name a skill, e.g. npx panha-skills info flutter-development')
     return 1
   }
+  requireSkillName(name)
   const index = await withSpinner(ctx, 'Loading registry', () => loadRegistry(ctx))
   const skill = findSkill(index, name)
 

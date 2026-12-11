@@ -30,8 +30,10 @@ function onKey(e: KeyboardEvent) {
 onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
+// Read config during setup: unhead resolves the computed later, outside the Nuxt context.
+const siteUrl = useRuntimeConfig().public.skills.siteUrl
 useHead({
   titleTemplate: (title?: string) => (title ? `${title} · Nheb Panha Skills` : 'Nheb Panha Skills'),
-  link: [{ rel: 'canonical', href: computed(() => `${useRuntimeConfig().public.skills.siteUrl}${route.path}`) }],
+  link: [{ rel: 'canonical', href: computed(() => `${siteUrl}${route.path}`) }],
 })
 </script>
