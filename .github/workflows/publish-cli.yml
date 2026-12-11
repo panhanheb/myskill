@@ -1,0 +1,39 @@
+name: Publish CLI
+
+# Release: bump packages/cli/package.json "version", commit, then
+#   git tag cli-v<version> && git push origin cli-v<version>
+# Needs an NPM_TOKEN secret (npm automation token), or npm trusted publishing
+# configured for this workflow.
+
+on:
+  push:
+    tags: ['cli-v*']
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm ci --ignore-scripts
+      - name: Check the tag matches the package version
+        run: |
+          version=$(node -p "require('./packages/cli/package.json').version")
+          if [ "cli-v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match packages/cli version $version" >&2
+            exit 1
+          fi
+      - run: npx vitest run packages/cli/tests
+      - name: Publish to npm (typecheck and build run in prepublishOnly)
+        working-directory: packages/cli
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

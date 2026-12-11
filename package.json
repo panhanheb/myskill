@@ -23,7 +23,7 @@
     "cli": "tsx packages/cli/src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "npm run typecheck -w panha-skills && npm run typecheck -w @nhebpanha/skills-web"
+    "typecheck": "tsc -p tsconfig.json && npm run typecheck -w panha-skills && npm run typecheck -w @nhebpanha/skills-web"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -32,6 +32,6 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   }
 }

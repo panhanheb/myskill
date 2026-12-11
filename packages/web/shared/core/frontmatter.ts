@@ -65,12 +65,23 @@ export function parseFrontmatter(source: string): ParsedFrontmatter {
     const line = err.linePos?.[0]?.line
     return { data: null, body, bodyLine, error: { message: `Invalid YAML: ${err.message.split('\n')[0]}`, line: line ? line + 1 : undefined } }
   }
+  // yaml reports unknown tags (e.g. !!js/function) as warnings and keeps the raw
+  // string; a skill has no reason to use custom tags, so treat them as errors.
+  if (doc.warnings.length) {
+    const warning = doc.warnings[0]!
+    const line = warning.linePos?.[0]?.line
+    return { data: null, body, bodyLine, error: { message: `Invalid YAML: ${warning.message.split('\n')[0]}`, line: line ? line + 1 : undefined } }
+  }
   if (!isMap(doc.contents)) {
     return { data: null, body, bodyLine, error: { message: 'Frontmatter must be a YAML mapping (key: value pairs).', line: 2 } }
   }
-  // maxAliasCount guards against "billion laughs" alias expansion.
-  const data = doc.toJS({ maxAliasCount: 20 }) as Record<string, unknown>
-  return { data, body, bodyLine }
+  try {
+    // maxAliasCount guards against "billion laughs" alias expansion; yaml throws when it is exceeded.
+    const data = doc.toJS({ maxAliasCount: 20 }) as Record<string, unknown>
+    return { data, body, bodyLine }
+  } catch (error) {
+    return { data: null, body, bodyLine, error: { message: `Invalid YAML: ${(error as Error).message}`, line: 1 } }
+  }
 }
 
 /**

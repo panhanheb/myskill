@@ -29,7 +29,8 @@ export async function list(ctx: Context, opts: ListOptions): Promise<number> {
 
   let index: RegistryIndex | null = null
   try {
-    index = await loadRegistry(ctx)
+    // --outdated must reflect the latest release, not the 5-minute cache.
+    index = await loadRegistry(ctx, { refresh: !!opts.outdated })
   } catch {
     if (!ctx.json) ui.warn('Registry unavailable: update information is not shown.')
   }

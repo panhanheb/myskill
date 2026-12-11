@@ -35,9 +35,12 @@ export function slugify(text: string): string {
     .slice(0, 80) || 'section'
 }
 
-/** Resolves "../x/y.md" against a folder; returns null if it would leave the repository. */
+/**
+ * Resolves "../x/y.md" against a folder, and "/x/y.md" against the repository
+ * root (as GitHub does); returns null if it would leave the repository.
+ */
 export function resolveRepoPath(baseDir: string, href: string): string | null {
-  const parts = baseDir.split('/').filter(Boolean)
+  const parts = href.startsWith('/') ? [] : baseDir.split('/').filter(Boolean)
   for (const seg of href.split('/')) {
     if (seg === '' || seg === '.') continue
     if (seg === '..') {

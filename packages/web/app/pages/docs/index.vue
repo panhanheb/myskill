@@ -99,7 +99,7 @@ npx ${cli} update`"
             <li>Every downloaded file must match the SHA-256 recorded in the registry index, and <code>SKILL.md</code> must declare the requested name. One mismatch aborts the install and nothing is written.</li>
             <li>Files are written to a temporary folder first and swapped in at the end. Symlinks in the target are replaced, never followed.</li>
             <li>It never overwrites a folder it did not install, or a skill you edited, unless you confirm or pass <code>--force</code>. <code>--yes</code> alone does not overwrite your changes.</li>
-            <li>It never runs anything it downloads. Skills that ship scripts are flagged before you install them.</li>
+            <li>It never runs anything it downloads. Skills that ship scripts are flagged on their page, in <code>info</code>, and again after install.</li>
           </ul>
 
           <h3>Environment variables</h3>
