@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "name": "nhebpanha-skills",
+  "repository": "panhanheb/myskill",
+  "branch": "main",
+  "sourceCommit": null,
+  "generatedAt": "2026-12-11T01:39:18.502Z",
+  "skills": [
+    {
+      "name": "calm-portfolio-ui",
+      "title": "Calm Portfolio UI",
+      "description": "Scaffold a new Nuxt + Tailwind website with the same UI as the Nheb Panha portfolio (calm neutral palette with one indigo accent, light/dark themes, Inter + Battambang fonts, section/card/button building blocks, subtle scroll and hover motion, optional English/Khmer by domain). Use when the user asks to start a new project, landing page, portfolio or company site \"with the same UI/style as the portfolio\".",
+      "version": "1.0.0",
+      "author": "Nheb Panha",
+      "category": "design",
+      "tags": [
+        "nuxt",
+        "tailwind",
+        "design-system",
+        "ui",
+        "portfolio",
+        "khmer"
+      ],
+      "license": "MIT",
+      "path": "skills/calm-portfolio-ui",
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "size": 212,
+          "sha256": "aa5f8a521113e17e80e6e0863f9135993201625427924f70377462a5f658bf50"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 24826,
+          "sha256": "a18aff588861e622fb017393eafd1b2ab792f64147243a071134b6c199ea0dbd"
+        }
+      ],
+      "skillMdBlobSha": "9598f635abfb8542a223532887cf7c0788cc817e",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-11",
+          "notes": "- First release in the registry: tokens, Tailwind config, components, motion and the bilingual (English/Khmer) setup."
+        }
+      ],
+      "hasReadme": false,
+      "hasScripts": false
+    },
+    {
+      "name": "cpp-ai-development",
+      "title": "C++ AI Development",
+      "description": "Write fast, safe modern C++ (C++17/20) for AI and computer-vision workloads such as ONNX Runtime or LibTorch inference, OpenCV pre/post-processing, CMake builds, SIMD and multithreading, and Python bindings with pybind11. Use when the user builds or optimises a C++ inference pipeline, integrates a model into a native app, debugs crashes or leaks, or sets up a cross-platform CMake project.",
+      "version": "1.0.0",
+      "author": "Nheb Panha",
+      "category": "ai",
+      "tags": [
+        "cpp",
+        "ai",
+        "onnx",
+        "opencv",
+        "cmake",
+        "inference",
+        "performance"
+      ],
+      "license": "MIT",
+      "compatibility": "C++17 or newer, CMake 3.21+. GCC 11+, Clang 14+ or MSVC 2022.",
+      "path": "skills/cpp-ai-development",
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "size": 215,
+          "sha256": "6a03794db353755f6fcbd3bf09828d0642f20ce3dba6c68550fbf917073f01e3"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 5146,
+          "sha256": "30ad213c1afa6794cc7b33df360c87988a45c9a179d25672d6f7cf0d4145bd31"
+        }
+      ],
+      "skillMdBlobSha": "9de144a93d69453ff8da288212d968c59716b9f9",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-11",
+          "notes": "- First release: CMake setup, ONNX Runtime inference, OpenCV pre-processing, performance workflow and pybind11 bindings."
+        }
+      ],
+      "hasReadme": false,
+      "hasScripts": false
+    },
+    {
+      "name": "flutter-development",
+      "title": "Flutter Development",
+      "description": "Build, refactor and test production Flutter apps (Dart 3, Material 3) with a feature-first architecture, Riverpod state management, go_router navigation, typed API clients and widget/golden tests. Use when the user works on a Flutter or Dart mobile/desktop/web app, adds a screen or feature, fixes layout or state bugs, or asks how to structure, test or release a Flutter project.",
+      "version": "1.1.0",
+      "author": "Nheb Panha",
+      "category": "mobile",
+      "tags": [
+        "flutter",
+        "dart",
+        "mobile",
+        "riverpod",
+        "go-router",
+        "testing"
+      ],
+      "license": "MIT",
+      "compatibility": "Flutter 3.24+ and Dart 3.5+. Needs the flutter CLI on PATH to run commands.",
+      "path": "skills/flutter-development",
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "size": 345,
+          "sha256": "e615876cfe10bed6f141b125f97f402b763cd9a17cf5ffb4d973b749689f3551"
+        },
+        {
+          "path": "references/architecture.md",
+          "size": 4172,
+          "sha256": "1c690902f1143fc2c3f465833c6a4c1e0b71b6ac99273f67efd6e1e6b1e6e54f"
+        },
+        {
+          "path": "references/testing.md",
+          "size": 2016,
+          "sha256": "c2c476fffe352be27604a0bd06c463353d7a56d01dbe4cd427718f13c501a9a9"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 4845,
+          "sha256": "d29fd2fa4bbaa0fbe5c029ea8bed0b9842204d6ff4c17fac0496bc6fc9c5affa"
+        }
+      ],
+      "skillMdBlobSha": "347c957cd9e6c976031c530ce2d14f048627e50c",
+      "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-11",
+          "notes": "- Added the testing reference (unit, widget, golden and integration tests).\n- Added a release checklist with obfuscation and symbol upload."
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-11-20",
+          "notes": "- First release: feature-first architecture, Riverpod, go_router and error handling."
+        }
+      ],
+      "hasReadme": false,
+      "hasScripts": false
+    },
+    {
+      "name": "image-processing",
+      "title": "Image Processing",
+      "description": "Process, analyse and optimise images with Python (Pillow, OpenCV, NumPy, scikit-image) and Node (sharp) - resizing, format conversion (WebP/AVIF), color correction, background removal, thresholding, contour detection, OCR preparation, batch pipelines and web image optimisation. Use when the user needs to transform or inspect images, build an image pipeline, prepare datasets for vision models, or speed up images on a website.",
+      "version": "1.0.0",
+      "author": "Nheb Panha",
+      "category": "imaging",
+      "tags": [
+        "image",
+        "opencv",
+        "pillow",
+        "sharp",
+        "webp",
+        "computer-vision",
+        "python"
+      ],
+      "license": "MIT",
+      "compatibility": "Python 3.10+ with Pillow/OpenCV, or Node.js 20+ with sharp.",
+      "path": "skills/image-processing",
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "size": 215,
+          "sha256": "0a53c8aa10384a4ed92aa0d116706a78334c5686a69acd33d46a8e07dbe8f418"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 4605,
+          "sha256": "1c4d1a9ef5fcba783a1db32cc5095256dcff1736d5f498ad72e1fd37a9743512"
+        }
+      ],
+      "skillMdBlobSha": "9247e82b83a259f320928dc88bfefe9026fbf55d",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-11",
+          "notes": "- First release: tool selection, web optimisation recipes (Pillow and sharp), OpenCV operations and dataset preparation."
+        }
+      ],
+      "hasReadme": false,
+      "hasScripts": false
+    },
+    {
+      "name": "nuxt-development",
+      "title": "Nuxt Development",
+      "description": "Build and maintain Nuxt 4 applications with Vue 3 Composition API and TypeScript, including pages, layouts, composables, server API routes (Nitro), data fetching with useFetch/useAsyncData, runtime config, SEO and deployment to Node or Cloudflare. Use when the user works in a Nuxt project, adds pages or API endpoints, fixes hydration or SSR issues, or asks how to structure, secure or deploy a Nuxt app.",
+      "version": "1.0.0",
+      "author": "Nheb Panha",
+      "category": "web",
+      "tags": [
+        "nuxt",
+        "vue",
+        "typescript",
+        "nitro",
+        "ssr",
+        "cloudflare"
+      ],
+      "license": "MIT",
+      "compatibility": "Nuxt 4.x, Node.js 20+.",
+      "path": "skills/nuxt-development",
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "size": 211,
+          "sha256": "d19a1537fba5931a91d0d763701faf41e005b30305fcf25d93047fe065928d5c"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 4435,
+          "sha256": "c21bef288f5b3b142e9da4981ca379d38e2afe9ac11c7f210c2e7d740b2bcdf9"
+        }
+      ],
+      "skillMdBlobSha": "a8914cd0c3c665155bba53e8651b31597b85abe8",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-11",
+          "notes": "- First release: Nuxt 4 directory rules, data fetching, validated Nitro routes, SSR pitfalls, layers and deployment."
+        }
+      ],
+      "hasReadme": false,
+      "hasScripts": false
+    },
+    {
+      "name": "portfolio-development",
+      "title": "Portfolio Development",
+      "description": "Plan, build and ship a developer portfolio site end to end - content structure (hero, projects, experience, services, contact), project case studies, SEO and Open Graph, performance budgets, accessibility, an optional English/Khmer bilingual setup, a contact form with spam protection, and deployment to Cloudflare. Use when the user creates or improves a personal portfolio, writes project case studies, or asks how to make their portfolio faster, more discoverable or more convincing to clients and employers.",
+      "version": "1.0.0",
+      "author": "Nheb Panha",
+      "category": "web",
+      "tags": [
+        "portfolio",
+        "nuxt",
+        "seo",
+        "accessibility",
+        "performance",
+        "content"
+      ],
+      "license": "MIT",
+      "compatibility": "Framework-agnostic guidance; code examples use Nuxt 4 and Tailwind CSS.",
+      "path": "skills/portfolio-development",
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "size": 228,
+          "sha256": "e0fcd6a56750796f59e5151efe4b0f1e80fd6d77e3bc41d46103ea87c0395b17"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 4390,
+          "sha256": "8a635320919725b707d66c5cfb86ad251de686a5b606431ac6ffa7bb6546bf38"
+        }
+      ],
+      "skillMdBlobSha": "d0f1aaa064301f35db1a0b4a6aca3185d9370a55",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-11",
+          "notes": "- First release: content structure, case-study template, SEO, performance budget, accessibility, contact form and shipping checklist."
+        }
+      ],
+      "hasReadme": false,
+      "hasScripts": false
+    }
+  ]
+}

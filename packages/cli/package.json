@@ -1,0 +1,55 @@
+{
+  "name": "panha-skills",
+  "version": "1.0.0",
+  "description": "Install Agent Skills from the Nheb Panha Skills registry into Claude Code, Cursor, Codex, OpenCode, Copilot, Gemini CLI and other agents.",
+  "license": "MIT",
+  "author": "Nheb Panha (https://nhebpanha.cyou)",
+  "homepage": "https://nhebpanha.cyou/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/panhanheb/myskill.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/panhanheb/myskill/issues",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "cursor",
+    "codex",
+    "opencode",
+    "ai",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "panha-skills": "bin/panha-skills.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "picocolors": "^1.1.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

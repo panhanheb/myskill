@@ -1,0 +1,37 @@
+{
+  "name": "nhebpanha-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nheb Panha Skills: Agent Skills for AI coding agents, the public registry website, and the panha-skills CLI.",
+  "license": "MIT",
+  "author": "Nheb Panha",
+  "homepage": "https://nhebpanha.cyou/skills",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/panhanheb/myskill.git"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @nhebpanha/skills-web",
+    "build": "npm run build -w panha-skills && npm run build -w @nhebpanha/skills-web",
+    "build:cli": "npm run build -w panha-skills",
+    "registry:build": "tsx scripts/build-registry.ts",
+    "registry:validate": "tsx scripts/build-registry.ts --validate",
+    "cli": "tsx packages/cli/src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run typecheck -w panha-skills && npm run typecheck -w @nhebpanha/skills-web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
