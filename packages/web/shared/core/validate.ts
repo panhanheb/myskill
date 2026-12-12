@@ -118,8 +118,17 @@ export function validateSkillMd(source: string, options: ValidateOptions = {}): 
     warn('metadata-missing', 'Add a metadata block with version, author and category.', 'metadata')
   }
 
+  // Registry keys (title, version, author...) written at the top level instead
+  // of under metadata are ignored by the registry and by spec-strict agents such
+  // as Mistral Vibe, so name the fix rather than just calling them unknown.
+  const metaKeys = fm.metadata && typeof fm.metadata === 'object' && !Array.isArray(fm.metadata)
+    ? new Set(Object.keys(fm.metadata))
+    : new Set<string>()
   for (const key of Object.keys(fm)) {
-    if (!SPEC_FIELDS.has(key) && !KNOWN_AGENT_FIELDS.has(key)) {
+    if (SPEC_FIELDS.has(key)) continue
+    if (KNOWN_METADATA.has(key) && !metaKeys.has(key)) {
+      warn('field-misplaced', `\`${key}\` belongs under \`metadata:\` as metadata.${key} (a quoted string). At the top level the registry and most agents ignore it.`, key)
+    } else if (!KNOWN_AGENT_FIELDS.has(key)) {
       warn('field-unknown', `\`${key}\` is not part of the Agent Skills specification; some agents may ignore it.`, key)
     }
   }
