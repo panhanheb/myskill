@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss'
 import forms from '@tailwindcss/forms'
 import containerQueries from '@tailwindcss/container-queries'
 
-// Copied from the portfolio (calm-portfolio-ui skill, section 4).
+// Copied from the portfolio (calm-portfolio-ui skill: assets/starter/tailwind.config.ts).
 // Theme colors read RGB channels from CSS variables, so `bg-primary/10` works in both themes.
 const themed = (name: string) => `rgb(var(--${name}) / <alpha-value>)`
 

@@ -1,6 +1,7 @@
-/* Copied from the portfolio (calm-portfolio-ui skill, section 5).
-   The Battambang @font-face rules are omitted here because the font files
-   live in the portfolio repo; everything else is identical. */
+/* Tokens, component classes and base motion copied from the portfolio
+   (calm-portfolio-ui skill: assets/starter/app/assets/css/main.css).
+   Section-heading and hero animations and the Khmer rules (khmer.css) are
+   left out because the registry layer doesn't use them. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

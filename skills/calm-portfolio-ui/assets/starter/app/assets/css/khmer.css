@@ -1,0 +1,26 @@
+/*
+ * Khmer support. Add '~/assets/css/khmer.css' to `css` in nuxt.config.ts (after main.css)
+ * only when the site has Khmer text, and put Battambang-Regular.ttf and Battambang-Bold.ttf
+ * in app/assets/fonts/ (SIL Open Font License; download from https://fonts.google.com/specimen/Battambang).
+ */
+
+/* Downloaded only when Khmer characters are on the page. */
+@font-face {
+  font-family: 'Battambang';
+  src: url('../fonts/Battambang-Regular.ttf') format('truetype');
+  font-weight: 400 500; font-style: normal; font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Battambang';
+  src: url('../fonts/Battambang-Bold.ttf') format('truetype');
+  font-weight: 600 800; font-style: normal; font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+}
+
+/* Taller lines and no negative letter-spacing: tracking breaks Khmer clusters. */
+.font-khmer { font-family: 'Battambang', Inter, system-ui, sans-serif; }
+html:lang(km) body { line-height: 1.75; }
+html:lang(km) h1, html:lang(km) h2, html:lang(km) h3, html:lang(km) h4,
+html:lang(km) .tracking-tight, html:lang(km) .section-title { letter-spacing: 0 !important; line-height: 1.45; }
+html:lang(km) .eyebrow, html:lang(km) .uppercase { letter-spacing: 0.02em !important; }
