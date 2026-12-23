@@ -75,9 +75,31 @@ describe('validateSkillMd', () => {
   })
 
   it('warns, without failing, about unknown top-level fields', () => {
-    const r = validateSkillMd(GOOD.replace('license: MIT', 'license: MIT\nhomepage: https://x'))
+    const r = validateSkillMd(GOOD.replace('license: MIT', 'license: MIT\nfavourite-colour: blue'))
     expect(r.valid).toBe(true)
     expect(warnCodes(r)).toContain('field-unknown')
+  })
+
+  it('points registry keys written at the top level back under metadata', () => {
+    const flat = md(`name: demo-skill
+description: Does a demo thing. Use when the user asks for a demo of the registry validator.
+title: "Demo"
+version: "1.2.3"
+author: "Tester"
+category: "web"
+tags: "a, b"`)
+    const r = validateSkillMd(flat, { dirName: 'demo-skill' })
+    expect(r.valid).toBe(true)
+    const misplaced = r.warnings.filter(w => w.code === 'field-misplaced').map(w => w.field)
+    // version too: some agents allow it at the top level, but the registry only reads metadata.version.
+    expect(misplaced).toEqual(['title', 'version', 'author', 'category', 'tags'])
+    expect(warnCodes(r)).not.toContain('field-unknown')
+  })
+
+  it('keeps an agent-level version quiet when metadata.version is also set', () => {
+    const r = validateSkillMd(GOOD.replace('license: MIT', 'license: MIT\nversion: "1.2.3"'))
+    expect(warnCodes(r)).not.toContain('field-misplaced')
+    expect(warnCodes(r)).not.toContain('field-unknown')
   })
 
   it('treats CRLF files like LF files', () => {

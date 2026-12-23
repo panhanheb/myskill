@@ -1,0 +1,33 @@
+# Copy to .github/workflows/ci.yml in the project.
+# Type-checks and builds the site on every pull request and every push to main.
+# Needs package-lock.json committed, and typescript + vue-tsc in devDependencies.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx nuxt typecheck
+      - name: Build
+        run: npm run build
