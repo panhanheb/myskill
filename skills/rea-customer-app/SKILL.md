@@ -1,15 +1,15 @@
 ---
-name: red-ant-express
-description: Maintain the Red Ant Express customer mobile app in this Flutter repository. Use for app-specific screens, state, APIs, environment flavors, localization, maps, orders, chat, calls, or native Android and iOS behavior.
+name: rea-customer-app
+description: Maintain the Red Ant Express (REA) customer mobile app in this Flutter repository. Use for app-specific screens, state, APIs, environment flavors, localization, maps, orders, chat, calls, or native Android and iOS behavior.
 license: MIT
 metadata:
-  title: "Red Ant Express Flutter App"
+  title: "REA Customer App"
   version: "1.0.0"
   category: "mobile"
-  tags: "red-ant-express, flutter, dart, bloc, android, ios"
+  tags: "rea, flutter, dart, bloc, android, ios"
 ---
 
-# Red Ant Express app
+# REA customer app
 
 Use this skill when editing the `tt-redantexpress` customer app. It is a Flutter and Dart application; follow the code already in the feature you are changing instead of imposing a new architecture.
 
