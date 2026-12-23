@@ -3,14 +3,14 @@
   "name": "nhebpanha-skills",
   "repository": "panhanheb/myskill",
   "branch": "main",
-  "sourceCommit": "358261c758f144e505019c52cc5c21194bb76901",
-  "generatedAt": "2026-12-11T01:47:36.000Z",
+  "sourceCommit": "9d55aecb39b0054614669d34b9c0432df6ef46f3",
+  "generatedAt": "2026-12-23T06:10:32.000Z",
   "skills": [
     {
       "name": "calm-portfolio-ui",
       "title": "Calm Portfolio UI",
-      "description": "Scaffold a new Nuxt + Tailwind website with the same UI as the Nheb Panha portfolio (calm neutral palette with one indigo accent, light/dark themes, Inter + Battambang fonts, section/card/button building blocks, subtle scroll and hover motion, optional English/Khmer by domain). Use when the user asks to start a new project, landing page, portfolio or company site \"with the same UI/style as the portfolio\".",
-      "version": "1.0.0",
+      "description": "Builds Nuxt 4 + Tailwind CSS websites in the calm visual style of the Nheb Panha portfolio - a neutral palette with one indigo accent, CSS-variable tokens shared by light and dark themes, Inter/Battambang/JetBrains Mono type, section, card, button, form and filter building blocks, subtle motion that respects reduced-motion settings, and optional Khmer support. Ships copy-ready starter files plus a Git workflow with commit checkpoints and CI. Use when the user starts a website, landing page, portfolio or company site that should look like the portfolio, restyles an existing Nuxt project to match it, or adds pages and components that must follow this design system.",
+      "version": "2.0.0",
       "author": "Nheb Panha",
       "category": "design",
       "tags": [
@@ -19,25 +19,139 @@
         "design-system",
         "ui",
         "portfolio",
-        "khmer"
+        "dark-mode",
+        "accessibility",
+        "khmer",
+        "git"
       ],
       "license": "MIT",
+      "compatibility": "Nuxt 4 with @nuxtjs/tailwindcss 6 (Tailwind CSS 3), Node.js 20+, npm and git. The design rules apply to any stack; the starter files are Nuxt-specific.",
       "path": "skills/calm-portfolio-ui",
       "files": [
         {
+          "path": "assets/git/ci.yml",
+          "size": 737,
+          "sha256": "8940689b1de86804c1b22e819d6d5007dd8d2c80695eb2a0593365070a317467"
+        },
+        {
+          "path": "assets/git/pull_request_template.md",
+          "size": 743,
+          "sha256": "47722847d807e8c904c8cde11da86c2ca7f6dac96548741ed514d66a7bafb2d5"
+        },
+        {
+          "path": "assets/starter/app/app.config.ts",
+          "size": 945,
+          "sha256": "cf4924163c9b9ea43e92b0078323f46faddf7866f918b5902baa7c7dbce56d19"
+        },
+        {
+          "path": "assets/starter/app/app.vue",
+          "size": 96,
+          "sha256": "2f509d92af23a0b89e9a9ef76b29a7af2b28c780323ac0745f9e798f4a688333"
+        },
+        {
+          "path": "assets/starter/app/assets/css/khmer.css",
+          "size": 1307,
+          "sha256": "9189b235d963faadaaf3778a0003937d0342816cf416049b8ba508794932f6df"
+        },
+        {
+          "path": "assets/starter/app/assets/css/main.css",
+          "size": 7527,
+          "sha256": "2fbdadb4b785239793dd45fac616247ba053f088d222228af03ecb267a975570"
+        },
+        {
+          "path": "assets/starter/app/components/ScrollProgress.vue",
+          "size": 1154,
+          "sha256": "1c0ca353efcfbdf79ca29291eb4c206f85a8ac89646afcfbe717f12909056ab9"
+        },
+        {
+          "path": "assets/starter/app/components/SectionHeading.vue",
+          "size": 428,
+          "sha256": "759754b0266b55822da701bae329102fb4effcfb178a32a4af9e141548ec9c3c"
+        },
+        {
+          "path": "assets/starter/app/components/SiteFooter.vue",
+          "size": 2573,
+          "sha256": "e206ba5bd090032f880cea1eda3beb07aa21e33340b60d023faa2afc30cdc31a"
+        },
+        {
+          "path": "assets/starter/app/components/SiteHeader.vue",
+          "size": 4187,
+          "sha256": "ba199d3791f5a7079cabc12ef1d30bc2b487f1cea8e5ec661135955e3ace60c3"
+        },
+        {
+          "path": "assets/starter/app/components/ThemeToggle.vue",
+          "size": 1129,
+          "sha256": "58b12941cdbdc143560ef544f268325955ff54dea772ec8562120f1f16e51761"
+        },
+        {
+          "path": "assets/starter/app/layouts/default.vue",
+          "size": 521,
+          "sha256": "3deed692948ddb15b4c47810aa25bba669ab171759c133745bc0090f249cedc9"
+        },
+        {
+          "path": "assets/starter/app/pages/index.vue",
+          "size": 8650,
+          "sha256": "c091a442081b623dd48474d34013f882bee888a458d865027d9b1c8ced4aa5f8"
+        },
+        {
+          "path": "assets/starter/app/plugins/motion.ts",
+          "size": 3739,
+          "sha256": "53bfcda570d9333e544fd1240650a6c770e16db7bcf55e9da32dd4ee61731ec6"
+        },
+        {
+          "path": "assets/starter/nuxt.config.ts",
+          "size": 2036,
+          "sha256": "48b9e2d51c4179e56a4327080c219fdfe631fe3560e60bd46eec256e96401c79"
+        },
+        {
+          "path": "assets/starter/tailwind.config.ts",
+          "size": 1292,
+          "sha256": "6653431e6472f8253f4f536e7ccc427156809d29675ba5cd73d3b0ce8036abc1"
+        },
+        {
           "path": "CHANGELOG.md",
-          "size": 212,
-          "sha256": "aa5f8a521113e17e80e6e0863f9135993201625427924f70377462a5f658bf50"
+          "size": 2132,
+          "sha256": "bcc318342cd832ecc0cfc119bb5208afed4238423e0b93a51919b2f3d7281e66"
+        },
+        {
+          "path": "references/components.md",
+          "size": 7324,
+          "sha256": "d0a164187cc91214d9b60e96a22e90a41c80263082f5dd2f2fb6709cc7a5b5c1"
+        },
+        {
+          "path": "references/design-system.md",
+          "size": 6772,
+          "sha256": "a915de10a87b7382cd1a0d354354b48614db8e7421b2f9ccca800c7c596c8ebf"
+        },
+        {
+          "path": "references/git-workflow.md",
+          "size": 4882,
+          "sha256": "bc306fa061450809dc951919b3101c8c62ea6223a0afb445488134b506e8a1db"
+        },
+        {
+          "path": "references/khmer-bilingual.md",
+          "size": 3539,
+          "sha256": "47417cf0ed7fc4cf48d4760b575b024fb3d1cd5bf9ab2fa47582a61010773a3a"
+        },
+        {
+          "path": "references/motion.md",
+          "size": 3791,
+          "sha256": "a50eb12005bdc1ca47997a6a3d8777034ac76e7d434f2ee9e44c8868ec692a7b"
         },
         {
           "path": "SKILL.md",
-          "size": 24826,
-          "sha256": "a18aff588861e622fb017393eafd1b2ab792f64147243a071134b6c199ea0dbd"
+          "size": 11109,
+          "sha256": "f0f10694f503ca6dd738c3b2eda41701f19f7386b95d2af95d18810614b1e901"
         }
       ],
-      "skillMdBlobSha": "9598f635abfb8542a223532887cf7c0788cc817e",
-      "updatedAt": "2026-12-11T01:47:36.000Z",
+      "skillMdBlobSha": "efd09c55d1c7caaf4a004be529a401ec8a82d00f",
+      "updatedAt": "2026-12-18T02:22:14.000Z",
       "changelog": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-18",
+          "notes": "Restructured as a full Agent Skill with progressive disclosure: a short SKILL.md, detail in `references/`\nand copy-ready files in `assets/`.\n\n### Added\n\n- `assets/starter/`: a complete, buildable starter (config, tokens CSS, motion plugin, layout, `SiteHeader`,\n  `SiteFooter`, `ThemeToggle`, `ScrollProgress`, `SectionHeading`, home page and `app.config.ts` for site content).\n- Git workflow: `references/git-workflow.md` (repository setup, branches, commit checkpoints, Conventional\n  Commits, pull requests), plus `assets/git/ci.yml` (typecheck and build on GitHub Actions) and a pull request template.\n- Workflow B for restyling an existing Nuxt project, guidance for porting to Tailwind CSS 4 and other\n  frameworks, a verification checklist and a troubleshooting table.\n- References for the design system, building blocks (filters, search, forms, inner-page headers), motion and\n  Khmer support.\n\n### Fixed\n\n- Server rendering crash: the motion plugin is now universal with a no-op `getSSRProps`, instead of\n  `motion.client.ts`.\n- Tailwind CSS was emitted twice; the config now sets `tailwindcss: { cssPath: false }`.\n- Section headings were invisible until JavaScript ran, and content already on screen flashed on load. Hidden\n  start states now apply only after the motion plugin opts an element in.\n- The layout now has a single root element, as Nuxt layouts require.\n- Install commands pin `@nuxtjs/tailwindcss` 6 (Tailwind CSS 3), so a Tailwind 4 install can't break the config.\n- `theme-color` now matches the page background in each theme.\n\n### Changed\n\n- The header and footer components are now `SiteHeader` and `SiteFooter`, configured from `app.config.ts`.\n- The Khmer fonts and typography rules moved to an optional `khmer.css`, so English-only sites ship no missing font files.\n- Scaffolding uses `create-nuxt` with non-interactive flags (`nuxi init` moved to create-nuxt)."
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-11",
@@ -142,6 +256,237 @@
           "version": "1.0.0",
           "date": "2026-11-20",
           "notes": "- First release: feature-first architecture, Riverpod, go_router and error handling."
+        }
+      ],
+      "hasReadme": false,
+      "hasScripts": false
+    },
+    {
+      "name": "flutter-environment-flavors",
+      "title": "Flutter Environments and Flavors",
+      "description": "Sets up and maintains SIT, UAT, PREPROD and PROD environments and native flavors in a Flutter app - typed EnvConfig and FlavorConfig under lib/config/, main_sit/uat/preprod/prod.dart entry points sharing mainCommon(), Android productFlavors, iOS schemes and build configurations, per-flavor app IDs, names, icons and Firebase projects, constructor injection from config to API clients, repositories and BLoC/Cubit, and a start-up guard that stops a build when the native flavor and Dart environment disagree or a test build would reach production. Ships copy-ready Dart files and tests. Use when the user adds, fixes or audits flavors, environments, entry points, API or WebSocket URLs, timeouts, feature flags, per-environment Firebase or icons, or environment-related security in a Flutter project.",
+      "version": "1.0.0",
+      "author": "Nheb Panha",
+      "category": "mobile",
+      "tags": [
+        "flutter",
+        "dart",
+        "flavors",
+        "environments",
+        "android",
+        "ios",
+        "firebase",
+        "bloc",
+        "dependency-injection",
+        "security"
+      ],
+      "license": "MIT",
+      "compatibility": "Flutter 3.16+ (for appFlavor) with Dart 3. Tested with Flutter 3.50.2, flutter_bloc 9.1, dio 5.11 and firebase_core 5.3. Android steps need the Android SDK; iOS steps need a Mac with Xcode.",
+      "path": "skills/flutter-environment-flavors",
+      "files": [
+        {
+          "path": "assets/template/lib/app/app_dependencies.dart",
+          "size": 1329,
+          "sha256": "c74a079a395898eb8a6005eb5be34add1b79529c9c635d64468b70597f5d28cf"
+        },
+        {
+          "path": "assets/template/lib/app/app.dart",
+          "size": 1580,
+          "sha256": "e9d9f45023c5a42a9b7660e03ab85cdde4c9993eb40e2b442086e0c0b1f9cb76"
+        },
+        {
+          "path": "assets/template/lib/app/configuration_error_app.dart",
+          "size": 984,
+          "sha256": "db5ae69372be5a4d341b1a82a38202920cb3bb07fb5a9f13723da48cc4ead595"
+        },
+        {
+          "path": "assets/template/lib/config/env/app_environment.dart",
+          "size": 474,
+          "sha256": "82db6cf7a8c6c068906bfcf470edf93acf6fd77663a31eb1193266e47649a7f5"
+        },
+        {
+          "path": "assets/template/lib/config/env/env_config.dart",
+          "size": 1762,
+          "sha256": "64c7f76831bd71c1d171dfdb0b8821a3dfb1e3c71aec35891f817b86895f6239"
+        },
+        {
+          "path": "assets/template/lib/config/env/env_guard.dart",
+          "size": 3560,
+          "sha256": "e7f41210434102a917ecc420afcfbbeca1ca92248b9ba563b4d68129af5fa799"
+        },
+        {
+          "path": "assets/template/lib/config/env/env_preprod.dart",
+          "size": 712,
+          "sha256": "21c814688629b366e45bb3f4e8a4058c91853ca1f4e0dd9f979cce965e37afb9"
+        },
+        {
+          "path": "assets/template/lib/config/env/env_prod.dart",
+          "size": 899,
+          "sha256": "43a90af375ec290ac3bb0fd4960d19e82284d1754ad58af7a07c8902070f9471"
+        },
+        {
+          "path": "assets/template/lib/config/env/env_sit.dart",
+          "size": 642,
+          "sha256": "369318d17702e981ee4eb00f87c0b7c63f48eb38f03a0844f660ac6dfe0cf6d5"
+        },
+        {
+          "path": "assets/template/lib/config/env/env_uat.dart",
+          "size": 638,
+          "sha256": "636c1bb5e9a275004e2f477062be2b4d794f3fbd68dae8605cf625f30683e6c0"
+        },
+        {
+          "path": "assets/template/lib/config/env/feature_flags.dart",
+          "size": 594,
+          "sha256": "eb086ceea99d442f9cb26df80c0b7a64be85676f50a67157de1a93119f962355"
+        },
+        {
+          "path": "assets/template/lib/config/flavor/flavor_config.dart",
+          "size": 1478,
+          "sha256": "9b51ea841e12f8032c91d2611ffb9e626cf70a43b7eb6ff0ac857e491a8da755"
+        },
+        {
+          "path": "assets/template/lib/config/flavor/flavor_preprod.dart",
+          "size": 319,
+          "sha256": "65bd499fba6fe93537174ba2e3359fef755e53bfb3bb34873812fbdf803b8424"
+        },
+        {
+          "path": "assets/template/lib/config/flavor/flavor_prod.dart",
+          "size": 286,
+          "sha256": "d644dbd426d620af38e2ae83e201ce176d536c474ffc0592f529e5bd17aafe41"
+        },
+        {
+          "path": "assets/template/lib/config/flavor/flavor_sit.dart",
+          "size": 295,
+          "sha256": "15d37d5a96408e73fffe47bcacce74db58787ac473bb6e9fd6a42195e59bf5f4"
+        },
+        {
+          "path": "assets/template/lib/config/flavor/flavor_uat.dart",
+          "size": 295,
+          "sha256": "106f0148d9084026100acc51d74b2e371a7093ed33e0a2c0b8a5e932be2960ec"
+        },
+        {
+          "path": "assets/template/lib/core/logging/app_logger.dart",
+          "size": 3253,
+          "sha256": "294768ca745c1be5a8d45351a5d30ed75a8dc2e810c8c818bc408bcf9be36de7"
+        },
+        {
+          "path": "assets/template/lib/core/network/api_client.dart",
+          "size": 2824,
+          "sha256": "b732bb910a41dca8462abc086dd8695249f56b00052f2e586aa434c6192ed30f"
+        },
+        {
+          "path": "assets/template/lib/features/status/data/status_repository.dart",
+          "size": 543,
+          "sha256": "cea15b7c8f75168da667b5c2ea28e0094378ee02abb2c7202596987ef983c6d2"
+        },
+        {
+          "path": "assets/template/lib/features/status/data/status_service.dart",
+          "size": 467,
+          "sha256": "11a7c3bebb5ffaa8ae1ff70139b0cbb936a9ed68487a992575f1df2e7c384a7c"
+        },
+        {
+          "path": "assets/template/lib/features/status/presentation/status_cubit.dart",
+          "size": 737,
+          "sha256": "e2b4e7db2c81be4c6c605ae2a13acf1d9f8e1f1b4ba8caac4e86af01aa493b87"
+        },
+        {
+          "path": "assets/template/lib/features/status/presentation/status_screen.dart",
+          "size": 1002,
+          "sha256": "8edf5605025a64167f389e12011fe1b1ef8a0ae571c9c4269640c3f1781f6f5c"
+        },
+        {
+          "path": "assets/template/lib/main_common.dart",
+          "size": 1121,
+          "sha256": "1b13d44a515094fe7e11adb3eeffc0ab94e53fe1470263e207669ed3b7368446"
+        },
+        {
+          "path": "assets/template/lib/main_preprod.dart",
+          "size": 242,
+          "sha256": "ff1e201f0ce3dd94e1015718b9e99e3db8e917ce39dea5b80c4de1e5837efa69"
+        },
+        {
+          "path": "assets/template/lib/main_prod.dart",
+          "size": 224,
+          "sha256": "6afe2f7ade4a1b74e23db4048275350d09caf03354d6e1df0e29cf5ce99ea70c"
+        },
+        {
+          "path": "assets/template/lib/main_sit.dart",
+          "size": 218,
+          "sha256": "c5e0b03a1f9cd43e234bd44853d321befb047d6db0b3bb13cb2aec2b19fefbe8"
+        },
+        {
+          "path": "assets/template/lib/main_uat.dart",
+          "size": 218,
+          "sha256": "db7ba53b3f074dbfc32f870fd9327b9a4289c6401adf3f1627ed7678d29b17f7"
+        },
+        {
+          "path": "assets/template/test/config/env_config_test.dart",
+          "size": 4896,
+          "sha256": "8c1e994621ee19b2d96eafd09b52105c09c3297ad1eaca19f3064951e122cdec"
+        },
+        {
+          "path": "assets/template/test/core/redact_sensitive_test.dart",
+          "size": 862,
+          "sha256": "14ec2dc653a2893c2d0d8bbf22d59bba4fef2e26b4bca360a9962ad89a8c40eb"
+        },
+        {
+          "path": "assets/template/test/features/status_cubit_test.dart",
+          "size": 1201,
+          "sha256": "cc6158e388f4fdeb4833d487a7dc5e28a75adcfa9a1b93fa2b9800c26c04b4b6"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "size": 1921,
+          "sha256": "bd73707527b1c0687bd9fc95f10e0b8f19c9d0e0b103e7d21a758b890960f56f"
+        },
+        {
+          "path": "references/android.md",
+          "size": 4290,
+          "sha256": "cc0ddbc9f8e914e24e6099e0165ace5ed33b6ba583cf6be30fbfcacd20ea8954"
+        },
+        {
+          "path": "references/app-icons.md",
+          "size": 2005,
+          "sha256": "f94c76c7c3e4d75737834c9ce20b52e458078e24e746b1e45e0e88a97fa7f8cf"
+        },
+        {
+          "path": "references/dependency-injection.md",
+          "size": 4292,
+          "sha256": "9c007e6ebfc6ffc481f7df3e2810a7264f08df0dd087a585b2ee83443af69048"
+        },
+        {
+          "path": "references/firebase.md",
+          "size": 5406,
+          "sha256": "1e7c4a218d1e864236ea0013f2b067d7366067982f2b2e573a020ae41b94941c"
+        },
+        {
+          "path": "references/ios.md",
+          "size": 4488,
+          "sha256": "a01eb123ebe3ea9e6732a70f8cad93bf15b20f4e71923d72a90f559becab4612"
+        },
+        {
+          "path": "references/running-and-ci.md",
+          "size": 3705,
+          "sha256": "0c661e1d74b35e243fd17e295e785fc4518764d858ebf112e8393765d1b2f38c"
+        },
+        {
+          "path": "references/security.md",
+          "size": 5039,
+          "sha256": "9c9f748a0c5168fa9dcb01d0f9396c7a2f4e301e3564d0978de4d17b3f4b1ee2"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 11876,
+          "sha256": "bd43912cefe492e230f4b6f0e800f5933e424639b6e6735c3e58f8461b0cb420"
+        }
+      ],
+      "skillMdBlobSha": "269ddc8497b45cbb7f0c7fb941002533559bc42d",
+      "updatedAt": "2026-12-23T06:10:32.000Z",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "notes": "First release.\n\n- **Four environments.** SIT, UAT, PREPROD and PROD as typed `EnvConfig` files under `lib/config/env/`. They hold API and WebSocket URLs, timeouts, logging and feature flags, plus a `productionHosts` list.\n- **Flavor configs.** `FlavorConfig` files under `lib/config/flavor/` hold the app name, application and bundle IDs, native flavor names and the Firebase project.\n- **Entry points.** `main_sit.dart`, `main_uat.dart`, `main_preprod.dart` and `main_prod.dart` share `mainCommon()`.\n- **Start-up guard.** Runs in every build mode. It stops a build when the native flavor (`appFlavor`) doesn't match the Dart environment, a non-production build points at a production host, a URL isn't `https://` or `wss://`, or production logging or debug tools are switched on. A failed check shows a configuration error screen instead of a blank app.\n- **Constructor injection.** The `AppDependencies` composition root passes `EnvConfig` to `ApiClient` (Dio), and the chain continues from services to repositories to Cubits. Widgets get `FeatureFlags`, never `EnvConfig`.\n- **Logging.** `AppLogger` filters by level. Network logs never include headers or query strings, and JSON bodies are redacted.\n- **Tests.** Config invariants (unique IDs, production hosts, lower-case names), the guard, redaction and constructor-injected Cubits.\n- **Native setup references.**\n  - Android: product flavors and per-flavor `strings.xml` names, since AGP 9 rejects `resValue` names.\n  - iOS: lower-case build configurations, shared schemes, per-configuration bundle ID, name and icon, the Podfile, and Xcode entry points.\n  - App icons, and per-flavor Firebase with a project ID check.\n- **Other references.** Dependency injection, security (secrets, TLS, isolating test builds, logging, audit commands), and running, IDE and CI setup."
         }
       ],
       "hasReadme": false,
@@ -269,6 +614,92 @@
           "version": "1.0.0",
           "date": "2026-12-11",
           "notes": "- First release: content structure, case-study template, SEO, performance budget, accessibility, contact form and shipping checklist."
+        }
+      ],
+      "hasReadme": false,
+      "hasScripts": false
+    },
+    {
+      "name": "rea-customer-app",
+      "title": "REA Customer App",
+      "description": "Maintain the Red Ant Express (REA) customer mobile app in this Flutter repository. Use for app-specific screens, state, APIs, environment flavors, localization, maps, orders, chat, calls, or native Android and iOS behavior.",
+      "version": "1.0.0",
+      "author": "Unknown",
+      "category": "mobile",
+      "tags": [
+        "rea",
+        "flutter",
+        "dart",
+        "bloc",
+        "android",
+        "ios"
+      ],
+      "license": "MIT",
+      "path": "skills/rea-customer-app",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3960,
+          "sha256": "88ef9e3afbaf042ae99bf842f94310e0d0cde6eb7633507a8a9b233f84947756"
+        }
+      ],
+      "skillMdBlobSha": "fa8cc5dd5fda46bc9bf820f5d01e7f40f9954e2a",
+      "updatedAt": "2026-12-23T06:10:32.000Z",
+      "changelog": [],
+      "hasReadme": false,
+      "hasScripts": false
+    },
+    {
+      "name": "rea-scanner-ui",
+      "title": "REA Scanner UI",
+      "description": "Design, build, animate and fix the QR scanner screens in the Red Ant Express (REA) Flutter customer app (tt-redantexpress). Covers the full-screen \"RED ANT Scan\" deep-link scanner, the voucher scanner and any new scanner. Includes the camera overlay and pulsing frame, scan-line sweeps and success motion, the Flash and Upload Image controls, permission and error states, safe closing of the qr_code_scanner camera, returning and routing the scanned code, English and Khmer labels, reduced motion and device testing. Use when the user asks to design, restyle, animate, add or debug a scan, QR or barcode screen, or the scan button in a search bar, in this repository.",
+      "version": "1.1.1",
+      "author": "Nheb Panha",
+      "category": "mobile",
+      "tags": [
+        "rea",
+        "flutter",
+        "dart",
+        "qr",
+        "scanner",
+        "camera",
+        "ui",
+        "animation",
+        "motion",
+        "khmer"
+      ],
+      "license": "MIT",
+      "compatibility": "The tt-redantexpress Flutter repository, which uses qr_code_scanner ^1.0.1, permission_handler ^12.0.3 and image_picker ^1.1.2. Camera scanning and motion must be tested on a real device.",
+      "path": "skills/rea-scanner-ui",
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "size": 1646,
+          "sha256": "bcaf6f078dd31d71685368484102d334fd410a77fdf0761cbab40b8e809372cd"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 21081,
+          "sha256": "36555733f31c391de6d61c9c33b2cbc78f22cf2fb3aceba0ad7792ab1a7020df"
+        }
+      ],
+      "skillMdBlobSha": "1a1cf0b6b102031cb843e29ed0fd5e8d3502a40e",
+      "updatedAt": "2026-12-23T06:10:32.000Z",
+      "changelog": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-23",
+          "notes": "- Renamed the skill from `red-ant-express-scanner-ui` to `rea-scanner-ui`, and its cross-reference from\n  `red-ant-express` to `rea-customer-app`. The content is unchanged."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-19",
+          "notes": "- Added a \"Motion and animation\" section: the rule against animating or rebuilding `QRView`, six motion tokens, a\n  table of what to animate at each moment, how to paint the scan line, reduced-motion behaviour and a cost budget.\n- Verified every claim against commit `e4420d37`. All six known gaps still hold; the file paths, package list and\n  visual spec are accurate.\n- Added gaps 7, 8 and 9: no haptic on a found code, reduced motion ignored, and the `shouldRepaint` trap in\n  `_CornerPainter`. The first two were previously stated in the \"States\" and design-rule tables as though they\n  already existed.\n- Noted that `qr_code_scanner` 1.0.1 is maintenance-only with an archived iOS backend, and named the two migration\n  targets, without recommending a swap during UI work.\n- Pointed gap 5 at `capture_camera_screen.dart:48`, the only working `CameraPermission.ensure` caller.\n- Described the dead `_animationController` precisely (2 s, `reverse: true`, distinct from `QrFrame`'s 1 s loop) and\n  suggested reusing it for the scan line.\n- Marked the \"States\" table as a target rather than a description, and added six motion items to the device\n  checklist."
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "notes": "- First release: what the scanner code contains, known gaps, visual spec, required states, camera lifecycle,\n  result handling, translations and a device checklist."
         }
       ],
       "hasReadme": false,
